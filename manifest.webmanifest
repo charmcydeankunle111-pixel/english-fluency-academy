@@ -1,27 +1,22 @@
 {
-  "id": "./",
   "name": "English Fluency Academy",
   "short_name": "English Academy",
-  "description": "Family British English speaking, writing and public speaking practice",
-  "lang": "en-GB",
+  "description": "A fun family academy for British English speaking, writing and games.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f4f7fa",
-  "theme_color": "#183b56",
+  "background_color": "#fff7fb",
+  "theme_color": "#6c4ce5",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
