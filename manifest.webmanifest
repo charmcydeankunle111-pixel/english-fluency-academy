@@ -1,0 +1,10 @@
+{
+  "name": "English Fluency Academy",
+  "short_name": "English Academy",
+  "description": "Family British English speaking, writing and public speaking practice",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#183b56",
+  "icons": []
+}

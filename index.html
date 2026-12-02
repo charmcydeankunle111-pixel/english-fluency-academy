@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183b56">
+<meta name="description" content="A practical British English speaking, writing and public-speaking academy for families.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>English Fluency Academy</title>
+<style>
+:root{--navy:#183b56;--blue:#246b8f;--teal:#1e8a78;--gold:#f0b84b;--paper:#f4f7fa;--ink:#1d2935;--muted:#667788;--line:#dce5ec;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,var(--navy),#245d77);color:white;padding:22px max(18px,calc((100% - 1100px)/2));}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:1.25rem;font-weight:800;letter-spacing:.2px}.tag{color:#d9eaf3;font-size:.9rem}
+main{max-width:1100px;margin:20px auto;padding:0 16px 50px}
+.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #183b560a}
+.profilebar{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-bottom:16px}
+label{font-weight:650;font-size:.92rem;display:block;margin:0 0 6px}
+select,input,textarea{width:100%;border:1px solid #cbd8e1;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+button{border:0;border-radius:10px;background:var(--blue);color:white;padding:11px 15px;font:600  .95rem system-ui;cursor:pointer}
+button.secondary{background:#e8f0f5;color:var(--navy)}button.green{background:var(--teal)}button.gold{background:#fff1cf;color:#61440b}
+button:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+.tab{white-space:nowrap;background:#e5edf3;color:var(--navy)}.tab.active{background:var(--navy);color:white}
+h1,h2,h3{line-height:1.2;margin-top:0}h1{font-size:1.8rem;margin-bottom:4px}h2{font-size:1.25rem}h3{font-size:1.05rem}
+.muted{color:var(--muted)}.small{font-size:.88rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#f0f5f8;border-radius:12px;padding:12px}.stat strong{font-size:1.45rem;color:var(--navy);display:block}
+.pill{display:inline-block;border-radius:99px;background:#e6f3ef;color:#176b5c;padding:3px 9px;font-size:.78rem;font-weight:700}
+.lesson{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.lesson p{margin:6px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.feedback{background:#f1f7f5;border-left:4px solid var(--teal);padding:12px;border-radius:8px;margin-top:12px;white-space:pre-wrap}
+.warning{background:#fff8e8;border-left:4px solid var(--gold);padding:12px;border-radius:8px;margin:12px 0}
+.chatlog{background:#f4f7fa;border:1px solid var(--line);border-radius:12px;padding:12px;min-height:130px;max-height:300px;overflow:auto}
+.bubble{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;white-space:pre-wrap}.tutor{background:white;border:1px solid var(--line)}.learner{background:#e3f1f7;margin-left:auto}
+.progress{height:10px;background:#e5edf2;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal)}
+.hidden{display:none!important}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:.85rem}
+@media(max-width:700px){.profilebar,.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}header{padding:18px}.stat strong{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">📘 English Fluency Academy</div><div class="tag">Speak confidently. Write clearly. Communicate naturally.</div></div><span class="pill">Family learning edition · v1</span></div></header>
+<main>
+<section class="profilebar">
+ <div class="panel"><label for="profile">Choose learner profile</label><select id="profile"></select><p class="small muted" id="profileInfo"></p></div>
+ <div class="panel"><label for="newName">Add or update a learner</label><div style="display:flex;gap:8px"><input id="newName" placeholder="Learner's name"><input id="newAge" type="number" min="4" max="99" placeholder="Age" style="max-width:90px"></div><div class="actions"><button id="addProfile">Add profile</button><button class="secondary" id="editProfile">Update selected</button></div></div>
+</section>
+<nav class="tabs" aria-label="Learning areas">
+<button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="conversation">Conversation</button><button class="tab" data-tab="pronunciation">British pronunciation</button><button class="tab" data-tab="writing">Writing studio</button><button class="tab" data-tab="vocabulary">Vocabulary</button><button class="tab" data-tab="speaking">Public speaking</button><button class="tab" data-tab="assessment">Assessment</button>
+</nav>
+<section id="home" class="view">
+ <div class="panel"><h1 id="welcome">Welcome to your academy</h1><p class="muted">A short, consistent practice session is more useful than occasional cramming. Choose a learning area and complete today's activity.</p>
+ <div class="stats"><div class="stat"><strong id="days">0</strong><span class="small">Activities completed</span></div><div class="stat"><strong id="words">0</strong><span class="small">Words practised</span></div><div class="stat"><strong id="score">—</strong><span class="small">Latest assessment</span></div></div>
+ <h2>Suggested daily routine</h2><div class="grid">
+ <div class="lesson"><b>10 minutes</b><p>Listen and repeat British English phrases.</p></div><div class="lesson"><b>10 minutes</b><p>Have a conversation with the tutor.</p></div><div class="lesson"><b>10 minutes</b><p>Write a paragraph and review corrections.</p></div><div class="lesson"><b>5 minutes</b><p>Learn five useful words and use them aloud.</p></div></div>
+ <div class="warning small">Progress is saved on this device/browser. This first version does not yet synchronise profiles between devices or provide cloud accounts.</div></div>
+</section>
+<section id="conversation" class="view hidden">
+ <div class="panel"><h2>British English conversation room</h2><p class="muted">Choose a situation, read or listen to the tutor, then answer by typing or using your microphone.</p>
+ <label for="scenario">Conversation situation</label><select id="scenario"><option value="introductions">Meeting someone for the first time</option><option value="school">Talking to a teacher</option><option value="shop">At a shop</option><option value="weekend">Talking about your weekend</option><option value="opinion">Giving an opinion politely</option></select>
+ <div class="chatlog" id="chatlog" aria-live="polite"><div class="bubble tutor">Hello! It's lovely to meet you. Could you tell me a little about yourself?</div></div>
+ <label for="reply" style="margin-top:12px">Your reply</label><textarea id="reply" rows="3" placeholder="Write your answer here, or use the microphone…"></textarea>
+ <div class="actions"><button id="sendReply">Send reply</button><button class="secondary" id="mic">🎙 Use microphone</button><button class="secondary" id="hearTutor">🔊 Hear tutor</button><button class="secondary" id="resetChat">Restart conversation</button></div>
+ <div class="small muted" id="speechStatus">Voice recognition depends on browser and device support. Microphone permission may be required.</div>
+ </div>
+</section>
+<section id="pronunciation" class="view hidden">
+ <div class="panel"><h2>British pronunciation practice</h2><p class="muted">Listen to a model voice if your device has a British English voice installed. Repeat the phrase and focus on clarity, word stress and rhythm.</p>
+ <div id="phraseList"></div>
+ <div class="warning small">The speech button uses your device's available text-to-speech voice. It cannot guarantee a particular regional accent. This version does not automatically score your accent; use the self-check prompts and ask a teacher or fluent speaker to review recordings.</div>
+ </div>
+</section>
+<section id="writing" class="view hidden">
+ <div class="panel"><h2>Writing studio</h2><p class="muted">Write a short paragraph. The coach checks common grammar and punctuation patterns and gives you a revision task.</p>
+ <label for="writingTask">Today's writing task</label><div class="lesson" id="writingPrompt">Write 5–7 sentences introducing yourself. Include your interests and one goal you hope to achieve.</div>
+ <label for="draft">Your writing</label><textarea id="draft" placeholder="Start writing here…"></textarea>
+ <div class="actions"><button id="reviewWriting">Review my writing</button><button class="secondary" id="clearDraft">Clear</button></div><div id="writingFeedback"></div>
+ </div>
+</section>
+<section id="vocabulary" class="view hidden">
+ <div class="panel"><h2>Vocabulary builder</h2><p class="muted">Study the word, listen to it, then write your own sentence.</p><div id="vocabCard" class="lesson"></div>
+ <label for="vocabSentence">Use the word in your own sentence</label><input id="vocabSentence" placeholder="Write a sentence using today's word">
+ <div class="actions"><button id="checkVocab">Check sentence</button><button class="secondary" id="nextWord">Next word</button></div><div id="vocabFeedback"></div>
+ </div>
+</section>
+<section id="speaking" class="view hidden">
+ <div class="panel"><h2>Public speaking studio</h2><p class="muted">Practise speaking clearly, organising ideas and addressing an audience.</p>
+ <div class="lesson"><span class="pill">Today's challenge · 1 minute</span><h3 id="speechTitle">Should children have daily reading time?</h3><p id="speechGuide">Give your opinion, provide two reasons and finish with a memorable conclusion.</p></div>
+ <label for="speechNotes">Plan your speech (opening, two points, conclusion)</label><textarea id="speechNotes" placeholder="Plan your key points…"></textarea>
+ <label for="speechAttempt">Speech transcript or self-reflection</label><textarea id="speechAttempt" placeholder="After delivering your speech aloud, write what you said or how it went."></textarea>
+ <div class="actions"><button id="speechTimer">Start 1-minute timer</button><button id="reviewSpeech">Review my plan</button></div><div id="timer" class="feedback hidden"></div><div id="speechFeedback"></div>
+ </div>
+</section>
+<section id="assessment" class="view hidden">
+ <div class="panel"><h2>Weekly English assessment</h2><p class="muted">A short objective check of grammar, vocabulary and sentence use. Speaking and writing are assessed separately through practice tasks.</p><div id="quiz"></div><button id="submitQuiz">Submit assessment</button><div id="quizResult"></div><div id="history"></div></div>
+</section>
+</main>
+<footer>English Fluency Academy · Family learning edition. Use respectful language, practise daily and celebrate steady improvement.</footer>
+<script>
+const defaultProfiles=[
+ {id:"adult",name:"Adult learner",age:"Adult",role:"Adult"},
+ {id:"child1",name:"Child 1",age:7,role:"Child"},
+ {id:"child2",name:"Child 2",age:11,role:"Child"},
+ {id:"child3",name:"Child 3",age:17,role:"Child"},
+ {id:"child4",name:"Child 4",age:"Not set",role:"Child"}
+];
+let profiles=JSON.parse(localStorage.getItem("efa_profiles")||"null")||defaultProfiles;
+let active=localStorage.getItem("efa_active")||"adult";
+let data=JSON.parse(localStorage.getItem("efa_data")||"{}");
+let wordIndex=0, quizQuestions=[
+ ["Choose the correct sentence.",["She go to school every day.","She goes to school every day.","She going to school every day."],1,"In the present simple, use 'goes' with he, she or it."],
+ ["Choose the correct word: I am interested ___ music.",["on","at","in"],2,"The usual expression is 'interested in'."],
+ ["Which is the most polite request?",["Give me your pen.","Could I borrow your pen, please?","I want that pen now."],1,"A polite request often uses 'could' and 'please'."],
+ ["Choose the correctly punctuated sentence.",["After lunch we went home.","After lunch, we went home.","After, lunch we went home."],1,"An introductory phrase is often followed by a comma."]
+];
+const words=[
+ {w:"confident",type:"adjective",meaning:"Feeling sure about your ability or yourself.",example:"She felt confident before her presentation."},
+ {w:"contribute",type:"verb",meaning:"To give or add something useful to a shared activity.",example:"Every pupil can contribute an idea."},
+ {w:"considerate",type:"adjective",meaning:"Careful not to inconvenience or hurt other people.",example:"It was considerate of him to offer help."},
+ {w:"persuade",type:"verb",meaning:"To cause someone to agree or do something through reasoning.",example:"She tried to persuade her team to practise."},
+ {w:"remarkable",type:"adjective",meaning:"Unusual or impressive in a way that attracts attention.",example:"His improvement in reading was remarkable."},
+ {w:"hesitate",type:"verb",meaning:"To pause before doing or saying something because you are unsure.",example:"Do not hesitate to ask a question."}
+];
+const phrases=[
+ ["Good morning. How are you getting on?","Practise a friendly greeting. Keep the rhythm relaxed."],
+ ["Would you mind explaining that again, please?","Link the words smoothly; keep 'please' clear."],
+ ["I see what you mean, but I have a different view.","Stress the contrast in 'but' and speak calmly."],
+ ["That sounds like a rather interesting idea.","Keep the vowel in 'rather' natural; avoid overacting the accent."],
+ ["Could you tell me where the nearest station is?","Make it a polite, flowing question."]
+];
+const scenarios={
+ introductions:["Hello! It's lovely to meet you. Could you tell me a little about yourself?","That's interesting. What do you enjoy doing in your free time?","What is one skill you would like to improve, and why?","Thank you for telling me about yourself. It was a pleasure speaking with you."],
+ school:["Good morning. How are you finding your lessons this week?","Which subject do you find most interesting? Tell me why.","What could you do if you did not understand part of a lesson?","Thank you. Those are thoughtful answers."],
+ shop:["Good afternoon. Can I help you find anything today?","Certainly. What size or colour are you looking for?","Would you like to compare it with another option?","Thank you for visiting. Have a lovely day!"],
+ weekend:["Hello! Did you have a good weekend?","What was the most enjoyable part?","Is there anything you would do differently next time?","That sounds lovely. Thanks for sharing!"],
+ opinion:["What do you think about reading for pleasure?","That's an interesting point. Could you give an example?","Can you think of a different point of view?","Thank you for explaining your opinion so clearly."]
+};
+let chatStep=0, recognition=null;
+function save(){localStorage.setItem("efa_profiles",JSON.stringify(profiles));localStorage.setItem("efa_active",active);localStorage.setItem("efa_data",JSON.stringify(data))}
+function current(){return profiles.find(p=>p.id===active)||profiles[0]}
+function record(){if(!data[active])data[active]={activities:0,words:0,scores:[],history:[]};return data[active]}
+function complete(){record().activities++;save();renderHome()}
+function renderProfiles(){const s=document.getElementById("profile");s.innerHTML="";profiles.forEach(p=>{let o=document.createElement("option");o.value=p.id;o.textContent=p.name+" · "+p.age;s.append(o)});if(!profiles.some(p=>p.id===active))active=profiles[0].id;s.value=active;document.getElementById("profileInfo").textContent=current().role+" profile · Age: "+current().age+". Progress is kept separately."}
+function renderHome(){let d=record();document.getElementById("welcome").textContent="Welcome, "+current().name+"!";document.getElementById("days").textContent=d.activities;document.getElementById("words").textContent=d.words;document.getElementById("score").textContent=d.scores.length?d.scores[d.scores.length-1]+"%":"—";renderHistory()}
+function renderHistory(){let h=document.getElementById("history");if(!h)return;let a=record().history||[];h.innerHTML=a.length?"<h3>Recent assessment history</h3>"+a.slice(-5).reverse().map(x=>`<p class="small">${x.date}: <b>${x.score}%</b></p>`).join(""):""}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab));if(b.dataset.tab==="assessment")renderQuiz()}));
+document.getElementById("profile").addEventListener("change",e=>{active=e.target.value;save();renderProfiles();renderHome();resetConversation()});
+document.getElementById("addProfile").onclick=()=>{let name=document.getElementById("newName").value.trim(),age=document.getElementById("newAge").value.trim();if(!name){alert("Please enter a learner's name.");return}if(profiles.length>=5){alert("This first version supports five profiles: one adult and four children.");return}let id="p"+Date.now();profiles.push({id,name,age:age||"Not set",role:"Child"});active=id;document.getElementById("newName").value="";document.getElementById("newAge").value="";save();renderProfiles();renderHome()};
+document.getElementById("editProfile").onclick=()=>{let name=document.getElementById("newName").value.trim(),age=document.getElementById("newAge").value.trim();if(name)current().name=name;if(age)current().age=age;save();renderProfiles();renderHome()};
+function say(text){if(!("speechSynthesis" in window)){alert("Speech playback is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-GB";let vs=speechSynthesis.getVoices();let v=vs.find(x=>/^en-GB/i.test(x.lang));if(v)u.voice=v;u.rate=.88;speechSynthesis.speak(u)}
+function renderPhrases(){document.getElementById("phraseList").innerHTML=phrases.map((p,i)=>`<div class="lesson"><b>${i+1}. ${p[0]}</b><p class="small muted">${p[1]}</p><button class="secondary" data-say="${i}">🔊 Listen</button></div>`).join("");document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(phrases[+b.dataset.say][0]))}
+function resetConversation(){chatStep=0;document.getElementById("chatlog").innerHTML=`<div class="bubble tutor">${scenarios[document.getElementById("scenario").value][0]}</div>`}
+document.getElementById("scenario").onchange=resetConversation;
+document.getElementById("hearTutor").onclick=()=>{let last=document.querySelector("#chatlog .tutor:last-child");if(last)say(last.textContent)};
+function addBubble(text,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;let log=document.getElementById("chatlog");log.append(d);log.scrollTop=log.scrollHeight}
+function sendReply(){let box=document.getElementById("reply"),txt=box.value.trim();if(!txt)return;addBubble(txt,"learner");box.value="";let arr=scenarios[document.getElementById("scenario").value];let response=arr[Math.min(++chatStep,arr.length-1)];setTimeout(()=>addBubble(response,"tutor"),250);complete()}
+document.getElementById("sendReply").onclick=sendReply;document.getElementById("resetChat").onclick=resetConversation;
+document.getElementById("mic").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById("speechStatus").textContent="This browser does not support speech recognition. You can still type your replies.";return}recognition=new SR();recognition.lang="en-GB";recognition.interimResults=false;recognition.onresult=e=>{document.getElementById("reply").value=e.results[0][0].transcript};recognition.onerror=e=>document.getElementById("speechStatus").textContent="Microphone issue: "+e.error;recognition.start();document.getElementById("speechStatus").textContent="Listening… speak clearly."};
+document.getElementById("reviewWriting").onclick=()=>{let t=document.getElementById("draft").value.trim(),out=document.getElementById("writingFeedback");if(t.length<20){out.innerHTML='<div class="feedback">Please write at least a few complete sentences so the coach has enough material to review.</div>';return}let tips=[];if(/\bi\b/.test(t))tips.push("Remember to capitalise the pronoun “I”.");if(/\s{2,}/.test(t))tips.push("Remove unnecessary repeated spaces.");if(!/[.!?]$/.test(t))tips.push("Add suitable punctuation at the end of your final sentence.");if(/\b(alot|dont|cant|wont|shouldnt)\b/i.test(t))tips.push("Check contractions and spelling: use “a lot”, “don't”, “can't”, “won't” or “shouldn't” where appropriate.");let sentences=t.split(/[.!?]+/).filter(x=>x.trim());if(sentences.length<3)tips.push("Develop your paragraph with at least three complete sentences.");if(!tips.length)tips.push("Good start. Now improve precision: replace one general word with a more specific word and check that each sentence develops your main idea.");out.innerHTML='<div class="feedback"><b>Writing coach feedback</b>\n'+tips.map(x=>"• "+x).join("\n")+'\n\nRevision challenge: rewrite your paragraph, keeping the meaning but making the sentences more precise and varied. This is a basic practice checker, not a full AI grammar editor.</div>';complete()};
+document.getElementById("clearDraft").onclick=()=>{document.getElementById("draft").value="";document.getElementById("writingFeedback").innerHTML=""};
+function renderWord(){let w=words[wordIndex%words.length];document.getElementById("vocabCard").innerHTML=`<span class="pill">${w.type}</span><h3 style="font-size:1.6rem;margin:8px 0">${w.w}</h3><p>${w.meaning}</p><p class="muted">Example: “${w.example}”</p><button class="secondary" id="sayWord">🔊 Hear the word</button>`;document.getElementById("sayWord").onclick=()=>say(w.w)}
+document.getElementById("nextWord").onclick=()=>{wordIndex++;renderWord();document.getElementById("vocabSentence").value="";document.getElementById("vocabFeedback").innerHTML=""};
+document.getElementById("checkVocab").onclick=()=>{let s=document.getElementById("vocabSentence").value.trim(),w=words[wordIndex%words.length];if(!s){alert("Write a sentence first.");return}let ok=s.toLowerCase().includes(w.w);document.getElementById("vocabFeedback").innerHTML=`<div class="feedback">${ok?"You used the target word. Now check that your sentence clearly shows its meaning.":"Try again: include the word “"+w.w+"” in a sentence that demonstrates its meaning."}</div>`;if(ok){record().words++;complete()}};
+const speechTopics=[["Should children have daily reading time?","Give your opinion, provide two reasons and finish with a memorable conclusion."],["Is teamwork more important than individual talent?","State your position, give an example and acknowledge another point of view."],["A person who inspires me","Introduce the person, describe two qualities and explain what you have learnt."],["How can we make our community better?","Identify a problem, suggest a practical solution and end with a call to action."]];
+let topic=0;function nextTopic(){document.getElementById("speechTitle").textContent=speechTopics[topic][0];document.getElementById("speechGuide").textContent=speechTopics[topic][1]}
+document.getElementById("reviewSpeech").onclick=()=>{let n=document.getElementById("speechNotes").value.trim(),a=document.getElementById("speechAttempt").value.trim(),tips=[];if(n.length<25)tips.push("Add more detail to your plan.");if(!/because|for example|first|second|finally|therefore/i.test(n+" "+a))tips.push("Use signposting language such as “firstly”, “for example” and “finally”.");if(!a)tips.push("After speaking aloud, add a short transcript or reflection.");if(!tips.length)tips.push("Your plan has a useful structure. Practise aloud, slow down at key points and make eye contact with your audience.");document.getElementById("speechFeedback").innerHTML='<div class="feedback">'+tips.join("\n")+'</div>';complete();topic=(topic+1)%speechTopics.length;nextTopic()};
+document.getElementById("speechTimer").onclick=()=>{let el=document.getElementById("timer");el.classList.remove("hidden");let left=60;el.textContent="Your one-minute speaking practice starts now: 60 seconds.";let timer=setInterval(()=>{left--;el.textContent=left>0?`Time remaining: ${left} seconds`:"Time is up. Well done!";if(left<=0){clearInterval(timer);complete()}},1000)};
+function renderQuiz(){let q=document.getElementById("quiz");q.innerHTML=quizQuestions.map((x,i)=>`<div class="lesson"><b>${i+1}. ${x[0]}</b>${x[1].map((v,j)=>`<label style="font-weight:400;margin-top:8px"><input type="radio" name="q${i}" value="${j}" style="width:auto;margin-right:7px">${v}</label>`).join("")}</div>`).join("")}
+document.getElementById("submitQuiz").onclick=()=>{let score=0,answered=0,notes=[];quizQuestions.forEach((q,i)=>{let v=document.querySelector(`input[name=q${i}]:checked`);if(v){answered++;if(+v.value===q[2])score++;notes.push((i+1)+". "+q[3])}});if(answered<quizQuestions.length){alert("Please answer all four questions before submitting.");return}let pct=Math.round(score/quizQuestions.length*100);record().scores.push(pct);record().history.push({date:new Date().toLocaleDateString("en-GB"),score:pct});save();document.getElementById("quizResult").innerHTML=`<div class="feedback"><b>Your result: ${score}/${quizQuestions.length} (${pct}%)</b>\n${notes.join("\n")}\n${pct>=75?"Good work. Keep practising and extend your answers.":"Review the explanations, then try again after practising."}</div>`;complete();renderHistory()};
+renderProfiles();renderHome();renderPhrases();renderWord();renderQuiz();nextTopic();resetConversation();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
