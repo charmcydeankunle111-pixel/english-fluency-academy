@@ -50,7 +50,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
 </style>
 </head>
 <body>
-<header><div class="top"><div><div class="brand">📘 English Fluency Academy</div><div class="tag">Speak confidently. Write clearly. Communicate naturally.</div></div><span class="pill">Family learning edition · v1</span></div></header>
+<header><div class="top"><div><div class="brand">📘 English Fluency Academy</div><div class="tag">Speak confidently. Write clearly. Communicate naturally.</div></div><span class="pill">Family learning edition · AI tutor connection</span></div></header>
 <main>
 <section class="profilebar">
  <div class="panel"><label for="profile">Choose learner profile</label><select id="profile"></select><p class="small muted" id="profileInfo"></p></div>
@@ -67,12 +67,17 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
  <div class="warning small">Progress is saved on this device/browser. This first version does not yet synchronise profiles between devices or provide cloud accounts.</div></div>
 </section>
 <section id="conversation" class="view hidden">
- <div class="panel"><h2>British English conversation room</h2><p class="muted">Choose a situation, read or listen to the tutor, then answer by typing or using your microphone.</p>
- <label for="scenario">Conversation situation</label><select id="scenario"><option value="introductions">Meeting someone for the first time</option><option value="school">Talking to a teacher</option><option value="shop">At a shop</option><option value="weekend">Talking about your weekend</option><option value="opinion">Giving an opinion politely</option></select>
+ <div class="panel"><h2>British English conversation room</h2><p class="muted">Talk with the AI tutor about a prepared situation or any topic you choose. Type or use your microphone; the tutor can speak its replies aloud.</p>
+ <div class="grid">
+ <div><label for="scenario">Conversation situation</label><select id="scenario"><option value="introductions">Meeting someone for the first time</option><option value="school">Talking to a teacher</option><option value="shop">At a shop</option><option value="weekend">Talking about your weekend</option><option value="opinion">Giving an opinion politely</option><option value="free">Choose my own topic</option></select></div>
+ <div><label for="aiLevel">Your English level</label><select id="aiLevel"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+ </div>
+ <label for="aiTopic">What would you like the AI tutor to teach you?</label><input id="aiTopic" placeholder="e.g. Public speaking, grammar, business English, storytelling…">
+ <p class="small muted">You can ask about any topic. The AI tutor adapts to the selected learner profile and level.</p>
  <div class="chatlog" id="chatlog" aria-live="polite"><div class="bubble tutor">Hello! It's lovely to meet you. Could you tell me a little about yourself?</div></div>
  <label for="reply" style="margin-top:12px">Your reply</label><textarea id="reply" rows="3" placeholder="Write your answer here, or use the microphone…"></textarea>
  <div class="actions"><button id="sendReply">Send reply</button><button class="secondary" id="mic">🎙 Use microphone</button><button class="secondary" id="hearTutor">🔊 Hear tutor</button><button class="secondary" id="resetChat">Restart conversation</button></div>
- <div class="small muted" id="speechStatus">Voice recognition depends on browser and device support. Microphone permission may be required.</div>
+ <div class="small muted" id="speechStatus">AI tutor: ready to connect. Use the microphone to speak and the tutor can read its replies aloud in your device's available British English voice. This is turn-by-turn voice conversation, not continuous live audio.</div>
  </div>
 </section>
 <section id="pronunciation" class="view hidden">
@@ -153,7 +158,8 @@ const scenarios={
  weekend:["Hello! Did you have a good weekend?","What was the most enjoyable part?","Is there anything you would do differently next time?","That sounds lovely. Thanks for sharing!"],
  opinion:["What do you think about reading for pleasure?","That's an interesting point. Could you give an example?","Can you think of a different point of view?","Thank you for explaining your opinion so clearly."]
 };
-let chatStep=0, recognition=null;
+let chatStep=0, recognition=null, aiHistory=[];
+const AI_TUTOR_URL="https://english-fluency-tutor.charmcydean-kunle111.workers.dev";
 function save(){localStorage.setItem("efa_profiles",JSON.stringify(profiles));localStorage.setItem("efa_active",active);localStorage.setItem("efa_data",JSON.stringify(data))}
 function current(){return profiles.find(p=>p.id===active)||profiles[0]}
 function record(){if(!data[active])data[active]={activities:0,words:0,scores:[],history:[]};return data[active]}
@@ -167,11 +173,34 @@ document.getElementById("addProfile").onclick=()=>{let name=document.getElementB
 document.getElementById("editProfile").onclick=()=>{let name=document.getElementById("newName").value.trim(),age=document.getElementById("newAge").value.trim();if(name)current().name=name;if(age)current().age=age;save();renderProfiles();renderHome()};
 function say(text){if(!("speechSynthesis" in window)){alert("Speech playback is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang="en-GB";let vs=speechSynthesis.getVoices();let v=vs.find(x=>/^en-GB/i.test(x.lang));if(v)u.voice=v;u.rate=.88;speechSynthesis.speak(u)}
 function renderPhrases(){document.getElementById("phraseList").innerHTML=phrases.map((p,i)=>`<div class="lesson"><b>${i+1}. ${p[0]}</b><p class="small muted">${p[1]}</p><button class="secondary" data-say="${i}">🔊 Listen</button></div>`).join("");document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>say(phrases[+b.dataset.say][0]))}
-function resetConversation(){chatStep=0;document.getElementById("chatlog").innerHTML=`<div class="bubble tutor">${scenarios[document.getElementById("scenario").value][0]}</div>`}
+function resetConversation(){chatStep=0;aiHistory=[];document.getElementById("chatlog").innerHTML='<div class="bubble tutor">Hello! I am your AI English tutor. Choose any topic above, then tell me what you would like to learn or practise.</div>';document.getElementById("speechStatus").textContent="AI tutor ready. Choose a topic and send your first message."}
 document.getElementById("scenario").onchange=resetConversation;
 document.getElementById("hearTutor").onclick=()=>{let last=document.querySelector("#chatlog .tutor:last-child");if(last)say(last.textContent)};
 function addBubble(text,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;let log=document.getElementById("chatlog");log.append(d);log.scrollTop=log.scrollHeight}
-function sendReply(){let box=document.getElementById("reply"),txt=box.value.trim();if(!txt)return;addBubble(txt,"learner");box.value="";let arr=scenarios[document.getElementById("scenario").value];let response=arr[Math.min(++chatStep,arr.length-1)];setTimeout(()=>addBubble(response,"tutor"),250);complete()}
+async function sendReply(){
+ let box=document.getElementById("reply"),txt=box.value.trim();if(!txt)return;
+ const status=document.getElementById("speechStatus"),send=document.getElementById("sendReply");
+ addBubble(txt,"learner");box.value="";send.disabled=true;status.textContent="Your AI tutor is thinking…";
+ const scenario=document.getElementById("scenario");
+ const topic=document.getElementById("aiTopic").value.trim() || (scenario.value==="free"?"Learner's chosen topic":scenario.options[scenario.selectedIndex].text);
+ aiHistory.push({role:"user",content:txt});aiHistory=aiHistory.slice(-12);
+ const learner=current();
+ try{
+  const r=await fetch(AI_TUTOR_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+   learner:{name:learner.name,age:learner.age,level:document.getElementById("aiLevel").value,mode:learner.role==="Adult"?"Adult English coaching":"Child-friendly English learning",topic},
+   messages:aiHistory
+  })});
+  const result=await r.json();
+  if(!r.ok)throw new Error(result.error||"The AI tutor is temporarily unavailable.");
+  const reply=result.reply||"I could not prepare a reply. Please try again.";
+  aiHistory.push({role:"model",content:reply});aiHistory=aiHistory.slice(-12);
+  addBubble(reply,"tutor");status.textContent="AI tutor connected · British English practice. Use the microphone or type your next reply.";
+  say(reply);complete();
+ }catch(err){
+  aiHistory.pop();addBubble("I could not reach the AI tutor just now. "+err.message,"tutor");
+  status.textContent="Connection issue. Check your internet connection and try again.";
+ }finally{send.disabled=false;box.focus()}
+}
 document.getElementById("sendReply").onclick=sendReply;document.getElementById("resetChat").onclick=resetConversation;
 document.getElementById("mic").onclick=()=>{let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){document.getElementById("speechStatus").textContent="This browser does not support speech recognition. You can still type your replies.";return}recognition=new SR();recognition.lang="en-GB";recognition.interimResults=false;recognition.onresult=e=>{document.getElementById("reply").value=e.results[0][0].transcript};recognition.onerror=e=>document.getElementById("speechStatus").textContent="Microphone issue: "+e.error;recognition.start();document.getElementById("speechStatus").textContent="Listening… speak clearly."};
 document.getElementById("reviewWriting").onclick=()=>{let t=document.getElementById("draft").value.trim(),out=document.getElementById("writingFeedback");if(t.length<20){out.innerHTML='<div class="feedback">Please write at least a few complete sentences so the coach has enough material to review.</div>';return}let tips=[];if(/\bi\b/.test(t))tips.push("Remember to capitalise the pronoun “I”.");if(/\s{2,}/.test(t))tips.push("Remove unnecessary repeated spaces.");if(!/[.!?]$/.test(t))tips.push("Add suitable punctuation at the end of your final sentence.");if(/\b(alot|dont|cant|wont|shouldnt)\b/i.test(t))tips.push("Check contractions and spelling: use “a lot”, “don't”, “can't”, “won't” or “shouldn't” where appropriate.");let sentences=t.split(/[.!?]+/).filter(x=>x.trim());if(sentences.length<3)tips.push("Develop your paragraph with at least three complete sentences.");if(!tips.length)tips.push("Good start. Now improve precision: replace one general word with a more specific word and check that each sentence develops your main idea.");out.innerHTML='<div class="feedback"><b>Writing coach feedback</b>\n'+tips.map(x=>"• "+x).join("\n")+'\n\nRevision challenge: rewrite your paragraph, keeping the meaning but making the sentences more precise and varied. This is a basic practice checker, not a full AI grammar editor.</div>';complete()};
