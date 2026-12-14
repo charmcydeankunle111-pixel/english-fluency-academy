@@ -243,7 +243,7 @@ if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.a
 "use strict";
 if(document.getElementById("placement-assessment"))return;
 const nav=document.querySelector(".tabs"),main=document.querySelector("main");
-if(!nav||!main||typeof current!=="function")return;
+if(!nav||!main)return;
 const tab=document.createElement("button");tab.className="tab";tab.dataset.tab="placement-assessment";tab.textContent="Placement test";const weeklyTab=nav.querySelector('[data-tab="assessment"]');if(weeklyTab)nav.insertBefore(tab,weeklyTab);else nav.appendChild(tab);
 const view=document.createElement("section");view.id="placement-assessment";view.className="view hidden";
 view.innerHTML='<div class="panel"><span class="pill">Starting-level check</span><h2>English placement assessment</h2><p class="muted">Six areas: grammar, vocabulary, reading, listening, writing and speaking. Your result is saved separately for the selected learner on this device.</p><div id="pa-intro" class="lesson"></div><div id="pa-start"><p><b>Allow about 20–25 minutes.</b> For speaking, say the prompt aloud, then type a short summary. A typed response cannot measure your accent.</p><button id="pa-begin">Begin assessment</button> <button class="secondary" id="pa-history">View saved result</button></div><div id="pa-work" class="hidden"><div class="progress"><span id="pa-progress" style="width:0"></span></div><p class="small muted" id="pa-step"></p><div id="pa-questions"></div><div class="actions"><button class="secondary" id="pa-back">Back</button><button id="pa-next">Continue</button></div></div><div id="pa-result" class="hidden"></div><p class="small muted" id="pa-message" role="status"></p></div>';
@@ -258,7 +258,7 @@ const sections=[
 ];
 let index=0,answers={};
 const el=id=>document.getElementById(id);
-function learner(){return current();}
+function learner(){const sel=document.getElementById("profile");const opt=sel&&sel.options[sel.selectedIndex];const label=opt?opt.textContent:"Learner";const bits=label.split(" · ");return {id:(sel&&sel.value)||"default",name:bits[0]||"Learner",age:bits[1]||"Not set"};}
 function say(t){if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.9;window.speechSynthesis.speak(u);}
 function show(which){el("pa-start").classList.toggle("hidden",which!=="start");el("pa-work").classList.toggle("hidden",which!=="work");el("pa-result").classList.toggle("hidden",which!=="result");}
 function intro(){const p=learner();el("pa-intro").textContent="Selected learner: "+p.name+" · Age: "+p.age+". Choose the correct learner profile before beginning.";}
