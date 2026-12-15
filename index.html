@@ -239,7 +239,7 @@ function finishGame(){let total=activeGameSet().length,stars=gameScore;let g=gam
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
 const oldRenderProfiles=renderProfiles;
 renderProfiles();renderHome();renderGameStats();renderPhrases();renderWord();renderQuiz();nextTopic();resetConversation();
-/* Service worker registration temporarily disabled while recovering mobile startup. */
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
 </script>
 <script>
 (function(){
