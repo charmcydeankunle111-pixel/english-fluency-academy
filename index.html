@@ -23,6 +23,7 @@ button{border:0;border-radius:10px;background:var(--blue);color:white;padding:11
 button.secondary{background:#e8f0f5;color:var(--navy)}button.green{background:var(--teal)}button.gold{background:#fff1cf;color:#61440b}
 button:disabled{opacity:.45;cursor:not-allowed}
 .tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+.placement-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#e7f3f7;border:1px solid #c8dfe8;border-radius:14px;padding:12px 14px;margin:4px 0 10px}.placement-launch small{display:block;color:var(--muted)}
 .tab{white-space:nowrap;background:#e5edf3;color:var(--navy)}.tab.active{background:var(--navy);color:white}
 h1,h2,h3{line-height:1.2;margin-top:0}h1{font-size:1.8rem;margin-bottom:4px}h2{font-size:1.25rem}h3{font-size:1.05rem}
 .muted{color:var(--muted)}.small{font-size:.88rem}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -56,6 +57,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--muted);fon
  <div class="panel"><label for="profile">Choose learner profile</label><select id="profile"></select><p class="small muted" id="profileInfo"></p></div>
  <div class="panel"><label for="newName">Add or update a learner</label><div style="display:flex;gap:8px"><input id="newName" placeholder="Learner's name"><input id="newAge" type="number" min="4" max="99" placeholder="Age" style="max-width:90px"></div><div class="actions"><button id="addProfile">Add profile</button><button class="secondary" id="editProfile">Update selected</button></div></div>
 </section>
+<div class="placement-launch"><span><b>Know your English level?</b><small>Take the six-part placement test.</small></span><button type="button" id="placementQuickLaunch">Start placement test</button></div>
 <nav class="tabs" aria-label="Learning areas">
 <button class="tab active" data-tab="home">Home</button><button class="tab" data-tab="placement-assessment">Placement test</button><button class="tab" data-tab="conversation">Conversation</button><button class="tab" data-tab="pronunciation">British pronunciation</button><button class="tab" data-tab="writing">Writing studio</button><button class="tab" data-tab="vocabulary">Vocabulary</button><button class="tab" data-tab="speaking">Public speaking</button><button class="tab" data-tab="assessment">Assessment</button><button class="tab game-tab" data-tab="games">🎮 Fun Zone</button>
 </nav>
@@ -237,7 +239,7 @@ function finishGame(){let total=activeGameSet().length,stars=gameScore;let g=gam
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>startGame(b.dataset.game)));
 const oldRenderProfiles=renderProfiles;
 renderProfiles();renderHome();renderGameStats();renderPhrases();renderWord();renderQuiz();nextTopic();resetConversation();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{}));
 </script>
 <script>
 (function(){
@@ -249,6 +251,8 @@ const view=document.getElementById("placement-assessment");
 if(!tab||!view)return;
 const homeButton=document.getElementById("homePlacementButton");
 if(homeButton)homeButton.addEventListener("click",()=>tab.click());
+const quickButton=document.getElementById("placementQuickLaunch");
+if(quickButton)quickButton.addEventListener("click",()=>tab.click());
 /* static placement test markup is part of the main document */
 const unusedMarkup='<div class="panel"><span class="pill">Starting-level check</span><h2>English placement assessment</h2><p class="muted">Six areas: grammar, vocabulary, reading, listening, writing and speaking. Your result is saved separately for the selected learner on this device.</p><div id="pa-intro" class="lesson"></div><div id="pa-start"><p><b>Allow about 20–25 minutes.</b> For speaking, say the prompt aloud, then type a short summary. A typed response cannot measure your accent.</p><button id="pa-begin">Begin assessment</button> <button class="secondary" id="pa-history">View saved result</button></div><div id="pa-work" class="hidden"><div class="progress"><span id="pa-progress" style="width:0"></span></div><p class="small muted" id="pa-step"></p><div id="pa-questions"></div><div class="actions"><button class="secondary" id="pa-back">Back</button><button id="pa-next">Continue</button></div></div><div id="pa-result" class="hidden"></div><p class="small muted" id="pa-message" role="status"></p></div>';
 main.appendChild(view);
